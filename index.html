@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AlgoVision — استوديو اختبار الخوارزميات (محمد اللعساني × عبدالرحمن المخلافي)</title>
+  <meta name="description" content="استوديو محاكاة تفاعلي مخصص بالكامل لنطاق اختبار الخوارزميات والتحليل النظري (Ch2–Ch4 Brute Force) — د. هبة المروعي (20 ديسمبر 2026). فكرة وتصميم الأصل: م. محمد اللعساني · التطوير ونسخة الاختبار: عبدالرحمن المخلافي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-right">
+        <button type="button" class="icon-btn square-btn" id="drawerBtn" aria-label="إظهار أو إخفاء قائمة الخوارزميات" title="قائمة الخوارزميات">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <path d="M8 15v-3M12 15V9M16 15v-6"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <strong>AlgoVision</strong>
+            <span>نسخة اختبار 20/12</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="أقسام الاستوديو">
+        <button type="button" class="nav-pill active" data-view="viz">المحاكيات (20)</button>
+        <button type="button" class="nav-pill" data-view="growth">النمو و10x</button>
+        <button type="button" class="nav-pill" data-view="recurrences">العلاقات</button>
+        <button type="button" class="nav-pill" data-view="typos">الأخطاء (7)</button>
+        <button type="button" class="nav-pill" data-view="quiz">الفخاخ (10)</button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="readiness-pill" id="readinessPill" title="تقدّمك في إتقان الـ 20 محاكياً">
+          <span class="readiness-bar"><i id="readinessFill" style="width:0%"></i></span>
+          <strong class="ltr" id="readinessText">0 / 20</strong>
+        </div>
+
+        <button type="button" class="icon-btn" id="cmdBtn" title="بحث وتنقل سريع (Ctrl+K أو /)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="hide-sm kbd">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="soundBtn" aria-pressed="false" title="تفعيل أو كتم النغمات التفاعلية">
+          <svg id="soundIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="hide-md" id="soundLabel">صامت</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeBtn" title="تبديل الثيم: داكن هادئ / ذهبي (الأصل) / نهاري">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"></path>
+          </svg>
+          <span class="hide-sm" id="themeLabel">داكن</span>
+        </button>
+
+        <button type="button" class="icon-btn hide-sm" id="focusBtn" aria-pressed="false" title="وضع التركيز (F)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="hide-md">تركيز</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="printBtn" title="طباعة ورقة المراجعة السريعة (PDF)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hide-md">PDF</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="aboutBtn" title="الحقوق والمصادر الرسمية الموثّقة">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="hide-md">المصادر</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile segmented navigation strip -->
+    <nav class="mobile-nav" aria-label="أقسام الاستوديو للجوال">
+      <button type="button" class="nav-pill active" data-view="viz">المحاكيات (20)</button>
+      <button type="button" class="nav-pill" data-view="growth">النمو و10x</button>
+      <button type="button" class="nav-pill" data-view="recurrences">العلاقات</button>
+      <button type="button" class="nav-pill" data-view="typos">الأخطاء (7)</button>
+      <button type="button" class="nav-pill" data-view="quiz">الفخاخ (10)</button>
+    </nav>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <main class="shell-wrap">
+    <!-- Compact Exam & Credit Signature Strip (1 clean line) -->
+    <div class="studio-ribbon">
+      <div class="ribbon-item">
+        <span class="ribbon-dot"></span>
+        <span><strong>اختبار د. هبة المروعي (النظري)</strong> · 20 ديسمبر 2026 · Ch2–Ch4 Brute Force فقط</span>
+      </div>
+      <div class="ribbon-credits">
+        <span>فكرة وتصميم الأصل: <strong>م. محمد اللعساني</strong></span>
+        <span class="sep">|</span>
+        <span>التطوير ونسخة الاختبار: <strong>عبدالرحمن المخلافي</strong></span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Zero-Scroll Split Cockpit -->
+    <section id="view-viz" class="view-section">
+      <div class="app-shell" id="appShell">
+        <aside class="sidebar" id="sidebar" aria-label="قائمة الخوارزميات">
+          <div class="sidebar-head">
+            <strong>الخوارزميات (20)</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="mini-btn" id="btnStudyPath" title="ابدأ مسار المراجعة السريعة لليلة الاختبار">مسار الاختبار</button>
+              <button type="button" class="mini-btn mobile-only" id="drawerCloseBtn" aria-label="إغلاق القائمة">إغلاق</button>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" type="search" placeholder="ابحث (hanoi, L3, TSP)..." aria-label="بحث عن خوارزمية">
+          </div>
+
+          <div class="chapter-filters" id="chapterFilters">
+            <button type="button" class="chip active" data-ch="all">الكل (20)</button>
+            <button type="button" class="chip" data-ch="L1">Ch2 (5)</button>
+            <button type="button" class="chip" data-ch="L2">Ch3 (8)</button>
+            <button type="button" class="chip" data-ch="L3b">Brute (4)</button>
+            <button type="button" class="chip" data-ch="L3e">Exhaustive (3)</button>
+          </div>
+
+          <div class="algo-groups" id="algoCatalog" role="tablist" aria-label="قائمة الخوارزميات الداخلة بالاختبار"></div>
+        </aside>
+
+        <div class="workspace">
+          <!-- Mobile Quick Algorithm Picker Bar (<= 1080px only) -->
+          <div class="mobile-algo-bar">
+            <button type="button" class="mobile-picker-btn" id="mobilePickerBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <span>تبديل الخوارزمية (20)</span>
+            </button>
+            <button type="button" class="mini-btn" id="mobileStudyPathBtn">مسار الاختبار</button>
+          </div>
+
+          <!-- Stage Header Bar -->
+          <div class="stage-head-bar">
+            <div class="stage-title-row">
+              <h1 id="stageTitle">Selection Sort</h1>
+              <span class="badge" id="stageChapter">L3 · Ch4</span>
+              <span class="badge amb ltr" id="stageTime">Theta(n^2)</span>
+              <span class="badge ok ltr" id="stageSpace">Theta(1)</span>
+            </div>
+            <div class="stage-head-actions">
+              <button type="button" class="mini-btn predict-toggle" id="predictBtn" aria-pressed="false" title="تفعيل وضع توقّع الخطوة التالية للتدريب النشط">
+                <span>وضع التوقّع</span>
+                <strong class="streak-pill" id="streakBadge" hidden>0</strong>
+              </button>
+              <button type="button" class="mini-btn" id="masterBtn" title="تحديد الخوارزمية كمُتقَنة">تمّت المراجعة</button>
+              <button type="button" class="mini-btn" id="shareBtn" title="نسخ رابط مباشر لهذا المحاكي">نسخ الرابط</button>
+              <a class="src-link" id="stageSourceLink" href="https://t.me/c/2333768205/3662" target="_blank" rel="noopener noreferrer">
+                <span id="stageRefLabel">L3-S004</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Analogy + Custom Presets -->
+          <div class="analogy-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path>
+            </svg>
+            <span id="analogyText"></span>
+          </div>
+
+          <div class="custom-bar" id="customBar" hidden></div>
+
+          <!-- SPLIT COCKPIT: Visual Stage + Synchronized Code & Analysis -->
+          <div class="cockpit-grid">
+            <div class="cockpit-stage-col">
+              <div class="stage" id="stage" aria-live="polite"></div>
+
+              <!-- Live Debugger Telemetry Bar -->
+              <div class="watch-bar" id="watchBar" aria-label="المتغيرات الحية"></div>
+
+              <div class="legend">
+                <span><i style="background:var(--ok)"></i>تمّ أو حل أمثل</span>
+                <span><i style="background:var(--amb)"></i>مرشّح / عنصر حالي</span>
+                <span><i style="background:var(--acc)"></i>قيد الفحص</span>
+                <span><i style="background:var(--bad)"></i>عدم تطابق / غير ممكن / تكرار</span>
+              </div>
+
+              <!-- Active Recall Predict Panel (shown only when predictMode active & step has ask) -->
+              <div class="predict-panel" id="predictPanel" hidden></div>
+
+              <!-- Step Explanation Box -->
+              <div class="msg-box" id="msgBox"></div>
+
+              <!-- Study Path Next Banner (shown at final step) -->
+              <div class="next-station-bar" id="nextStationBar" hidden>
+                <span id="nextStationText">أنهيت هذه الخوارزمية بنجاح.</span>
+                <button type="button" class="btn primary" id="btnNextStation">المحطة التالية</button>
+              </div>
+
+              <!-- Transport Controls (2 clean rows: Timeline + Touch-Friendly Controls) -->
+              <div class="ctl">
+                <div class="ctl-progress">
+                  <input type="range" class="ctl-scrubber" id="stepRange" dir="ltr" min="0" value="0" aria-label="الانتقال إلى خطوة">
+                  <span class="ctl-count" id="stepCounter">1 / 1</span>
+                </div>
+                <div class="ctl-actions">
+                  <div class="ctl-btns">
+                    <button type="button" class="btn primary" id="btnPlay">تشغيل</button>
+                    <button type="button" class="btn" id="btnPrev">السابق</button>
+                    <button type="button" class="btn" id="btnNext">التالي</button>
+                    <button type="button" class="btn" id="btnReset">إعادة</button>
+                  </div>
+                  <div class="ctl-meta">
+                    <button type="button" class="btn" id="btnRand" title="توليد بيانات عشوائية">عشوائي</button>
+                    <label class="ctl-speed">
+                      <span>السرعة</span>
+                      <input type="range" id="speedRange" dir="ltr" min="1" max="10" value="5">
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cockpit-code-col">
+              <section class="pane-box">
+                <div class="panel-head">
+                  <span>الشيفرة المتزامنة</span>
+                  <span class="badge ltr" id="codeRefBadge">L3-S005</span>
+                </div>
+                <pre class="code-view" id="codeView"></pre>
+              </section>
+
+              <section class="pane-box">
+                <div class="panel-head">
+                  <span>التحليل والمعادلات والتنبيهات</span>
+                </div>
+                <div class="panel-body">
+                  <p id="infoDesc" class="info-desc"></p>
+                  <div id="infoBadges" class="info-badges"></div>
+                  <div id="eqList" class="eq-list"></div>
+                  <div id="caveatBox"></div>
+                  <div id="tipBox"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="kbd-hint">
+            <span><span class="kbd">Space</span> تشغيل/إيقاف</span>
+            <span><span class="kbd">Right</span>/<span class="kbd">Left</span> خطوة</span>
+            <span><span class="kbd">R</span> إعادة</span>
+            <span><span class="kbd">F</span> تركيز</span>
+            <span><span class="kbd">/</span> بحث سريع</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Interactive Growth Curves, Crossovers & 10x Machine -->
+    <section id="view-growth" class="view-section" hidden>
+      <div class="card">
+        <div class="panel-head">
+          <span>مختبر معدلات النمو والمنحنيات الحية (L1-S038..S040)</span>
+          <span class="badge ltr">n = <strong id="growthNVal">12</strong></span>
+        </div>
+        <div class="panel-body">
+          <div class="growth-controls">
+            <input type="range" id="growthRange" dir="ltr" min="1" max="30" value="12" style="flex:1;min-width:200px;accent-color:var(--acc);">
+            <button type="button" class="btn" id="btnDoubleN">مضاعفة n (n -&gt; 2n)</button>
+          </div>
+          <div id="growthChartWrap" class="chart-wrap"></div>
+          <div class="data-tbl-wrap" style="margin-top:12px;">
+            <table class="data-tbl" id="growthTable"></table>
+          </div>
+          <div class="tip-box" style="margin-top:14px;">
+            <strong>جدول انفجار O(n!) في L1-S040:</strong> إن كان n=10 يستغرق ثانية واحدة، فإن n=12 يستغرق دقيقتين، n=14 ست ساعات، n=16 شهرين، n=18 خمسين سنة، وn=20 مئتي قرن!
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px;">
+        <div class="card">
+          <div class="panel-head"><span>منحنيات نقاط التقاطع الحاسمة (L1-S034..S035)</span></div>
+          <div class="panel-body">
+            <div id="crossoverChartsWrap" class="crossover-grid"></div>
+            <div class="data-tbl-wrap" style="margin-top:10px;">
+              <table class="data-tbl">
+                <thead><tr><th>المقارنة</th><th>نقطة التعادل</th><th>الأسرع بعد التقاطع</th></tr></thead>
+                <tbody>
+                  <tr class="row-ok"><td class="ltr">100n^2 vs 5n^3</td><td class="ltr">n = 20 (40,000)</td><td class="ltr">100n^2</td></tr>
+                  <tr class="row-ok"><td class="ltr">3N vs 0.05N^2</td><td class="ltr">N = 60 (180)</td><td class="ltr">3N</td></tr>
+                  <tr><td class="ltr">n^2 vs 2^n</td><td class="ltr">n = 4 (16)</td><td class="ltr">n^2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head"><span>حاسبة جهاز أسرع K مرات (L1-S049)</span></div>
+          <div class="panel-body">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+              <span>مضاعف السرعة: <strong class="ltr" id="speedupVal">10x</strong></span>
+              <input type="range" id="speedupRange" dir="ltr" min="2" max="100" value="10" style="flex:1;min-width:140px;accent-color:var(--acc);">
+            </div>
+            <div class="data-tbl-wrap">
+              <table class="data-tbl" id="machineTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Recurrences & Summations -->
+    <section id="view-recurrences" class="view-section" hidden>
+      <div class="two-col" style="margin-top:0;">
+        <div class="card">
+          <div class="panel-head"><span>قوانين المجاميع المغلقة (L2-S004)</span></div>
+          <div class="panel-body data-tbl-wrap">
+            <table class="data-tbl">
+              <thead><tr><th>المجموع</th><th>الصيغة المغلقة</th><th>الرتبة</th></tr></thead>
+              <tbody>
+                <tr><td class="ltr">Sum_{i=l..n} 1</td><td class="ltr">n - l + 1</td><td class="ltr">Theta(n)</td></tr>
+                <tr><td class="ltr">Sum_{i=1..n} i</td><td class="ltr">n(n + 1) / 2</td><td class="ltr">Theta(n^2)</td></tr>
+                <tr><td class="ltr">Sum_{i=1..n} i^2</td><td class="ltr">n(n + 1)(2n + 1) / 6</td><td class="ltr">Theta(n^3)</td></tr>
+                <tr><td class="ltr">Sum_{i=0..n} a^i</td><td class="ltr">(a^(n+1) - 1) / (a - 1)</td><td class="ltr">Theta(a^n)</td></tr>
+                <tr class="row-ok"><td class="ltr">Sum_{i=0..n} 2^i</td><td class="ltr">2^(n+1) - 1</td><td class="ltr">Theta(2^n)</td></tr>
+                <tr class="row-amb"><td class="ltr">Sum_{i=0..n-1} 2^i</td><td class="ltr">2^n - 1 (هانوي!)</td><td class="ltr">Theta(2^n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <span>العلاقات التكرارية السريعة (#3857 + السبورة)</span>
+            <a class="src-link" href="https://t.me/c/2333768205/3662/3857" target="_blank" rel="noopener noreferrer">#3857</a>
+          </div>
+          <div class="panel-body data-tbl-wrap">
+            <table class="data-tbl">
+              <thead><tr><th>العلاقة</th><th>التعقيد</th><th>مثال</th></tr></thead>
+              <tbody>
+                <tr class="row-ok"><td class="ltr">T(n) = T(n-1) + 1</td><td class="ltr">O(n)</td><td>المضروب · سبورة #3790</td></tr>
+                <tr class="row-ok"><td class="ltr">T(n) = 2T(n-1) + 1</td><td class="ltr">O(2^n)</td><td>أبراج هانوي · #3841</td></tr>
+                <tr class="row-ok"><td class="ltr">T(n) = T(n-1) + T(n-2) + c</td><td class="ltr">O(2^n)</td><td>فيبوناتشي العودية</td></tr>
+                <tr><td class="ltr">T(n) = 3T(n-1) + 1</td><td class="ltr">O(3^n)</td><td>3 استدعاءات n-1</td></tr>
+                <tr class="row-ok"><td class="ltr">T(n) = T(n/2) + 1</td><td class="ltr">O(log n)</td><td>البحث الثنائي</td></tr>
+                <tr><td class="ltr">T(n) = 2T(n/2) + 1</td><td class="ltr">O(n)</td><td>شجرة ثنائية بعمل ثابت</td></tr>
+                <tr><td class="ltr">T(n) = 2T(n/2) + n</td><td class="ltr">O(n log n)</td><td>تقسيم ودمج</td></tr>
+                <tr><td class="ltr">T(n) = 4T(n/2) + n</td><td class="ltr">O(n^2)</td><td>4 فروع بنصف الحجم</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="panel-head"><span>مقارنة سريعة: مسائل البحث الشامل الثلاث (L3-S015..S022)</span></div>
+        <div class="panel-body data-tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>المسألة</th><th>الكائن التوافقي</th><th>التعقيد</th><th>الحل الأمثل بالسلايد</th><th>البديل الأسرع</th></tr></thead>
+            <tbody>
+              <tr><td>البائع المتجول (TSP)</td><td>تباديل مع تثبيت البداية</td><td class="ltr">Theta((n-1)!)</td><td>جولة a-&gt;b-&gt;c-&gt;d-&gt;a = 17 (6 جولات)</td><td>لا يوجد حل دقيق كثير حدود معروف</td></tr>
+              <tr><td>حقيبة الظهر (0/1 Knapsack)</td><td>مجموعات جزئية (Bit vector)</td><td class="ltr">Theta(2^n)</td><td>{2, 3} بوزن 15 وقيمة $80 (W=16)</td><td>DP (خارج نطاق هذا الاختبار)</td></tr>
+              <tr><td>التخصيص (Assignment)</td><td>تباديل كاملة n×n</td><td class="ltr">Theta(n!)</td><td>(2, 1, 3, 4) = 2+6+1+4 = 13</td><td class="ltr">Hungarian Method: O(n^3)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Slide & Board Typos -->
+    <section id="view-typos" class="view-section" hidden>
+      <div class="card">
+        <div class="panel-head"><span>رصد وتصحيح الأخطاء المطبعية في السلايدات والسبورة (7 نقاط حاسمة)</span></div>
+        <div class="panel-body data-tbl-wrap">
+          <table class="data-tbl" id="typosTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Quick Trap Quiz -->
+    <section id="view-quiz" class="view-section" hidden>
+      <div class="card">
+        <div class="panel-head">
+          <span>اختبار الفخاخ السريع — 10 أسئلة حاسمة قبل دخول المدرج</span>
+          <span class="badge ok" id="quizScore">النتيجة: 0 / 10</span>
+        </div>
+        <div id="quizBody"></div>
+        <div class="panel-body" style="border-top:1px solid var(--line);display:flex;justify-content:flex-end;">
+          <button type="button" class="btn" id="btnResetQuiz">إعادة الاختبار</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div>فكرة وتصميم <strong>AlgoVision</strong> الأصلي: <strong>المهندس محمد اللعساني</strong> · التطوير والتخصيص الكامل لنسخة الاختبار: <strong>عبدالرحمن المخلافي</strong></div>
+      <div class="foot-sub">نسخة مستقلة تماماً مخصصة لنطاق اختبار د. هبة المروعي — 20 ديسمبر 2026 (Ch2–Ch4 Brute Force).</div>
+    </footer>
+  </main>
+
+  <!-- Command Palette Modal (Ctrl+K or /) -->
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="modal-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="بحث وتنقل سريع">
+      <div class="cmd-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cmdInput" type="search" placeholder="انتقل فوراً لأي خوارزمية، قسم، أو خطأ مطبعي..." autocomplete="off">
+        <button type="button" class="mini-btn" id="cmdClose">Esc</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- About, Dual Credits & Verified Telegram Sources Modal -->
+  <div class="modal-backdrop" id="aboutModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="عن المشروع والمصادر الرسمية">
+      <div class="panel-head">
+        <span>عن AlgoVision والمصادر الرسمية الموثّقة</span>
+        <button type="button" class="mini-btn" id="aboutClose">إغلاق</button>
+      </div>
+      <div class="panel-body">
+        <div class="credits-box">
+          <div><strong>فكرة وتصميم AlgoVision الأصلي:</strong> المهندس محمد اللعساني</div>
+          <div><strong>التطوير، قمرة القيادة، وتخصيص نسخة الاختبار:</strong> عبدالرحمن المخلافي</div>
+          <div class="why-line">نطاق الاختبار: الخوارزميات والتحليل (النظري فقط) — د. هبة المروعي — 20 ديسمبر 2026 (الفصول 2 و3 و4 حتى Brute Force &amp; Exhaustive Search).</div>
+        </div>
+        <h3 style="margin:14px 0 8px;font-size:0.95rem;">المصادر الرسمية على تيليجرام (لجنة CS25)</h3>
+        <div id="sourcesList" class="sources-grid"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+          <button type="button" class="btn" id="btnResetProgress">تصفير سجل الإتقان</button>
+          <button type="button" class="btn primary" id="btnPrintFromAbout">طباعة ورقة المراجعة (PDF)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Printable 2-Page Exam Cheat Sheet (visible ONLY when printing / saving PDF) -->
+  <section id="printSheet" class="print-only" aria-hidden="true"></section>
+
+  <script src="./sound.js"></script>
+  <script src="./algos-data.js"></script>
+  <script src="./algos-engines.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
