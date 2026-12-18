@@ -52,10 +52,9 @@ jobs:
           PID="${VERCEL_PROJECT_ID:-}"
           OID="${VERCEL_ORG_ID:-team_SYso2o6L4hc49njYuLDaZWb1}"
           if [ -n "$PID" ] && [ -n "$OID" ]; then
-            echo "{\"projectId\":\"$PID\",\"orgId\":\"$OID\",\"projectName\":\"app\"}" > .vercel/project.json
-          fi
-          if [ -n "$VERCEL_TOKEN" ]; then
-            npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+            echo "{\"projectId\":\"$PID\",\"orgId\":\"$OID\",\"projectName\":\"algovision-exam\"}" > .vercel/project.json
           else
-            npx vercel deploy --prod --yes
+            unset VERCEL_ORG_ID VERCEL_PROJECT_ID
+            npx vercel link --yes --project algovision-exam --token "$VERCEL_TOKEN"
           fi
+          npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
