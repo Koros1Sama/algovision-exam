@@ -1027,14 +1027,18 @@ body.focus-mode .app-shell {
 }
 
 .btn.primary,
-.btn.primary:hover:not(:disabled) {
+.btn.primary:hover:not(:disabled),
+.btn.primary:focus:not(:disabled),
+.btn.primary:active:not(:disabled) {
   background: var(--acc);
   border-color: var(--acc);
   color: #0b1120;
 }
 
 :root[data-theme="light"] .btn.primary,
-:root[data-theme="light"] .btn.primary:hover:not(:disabled) {
+:root[data-theme="light"] .btn.primary:hover:not(:disabled),
+:root[data-theme="light"] .btn.primary:focus:not(:disabled),
+:root[data-theme="light"] .btn.primary:active:not(:disabled) {
   color: #ffffff;
 }
 
